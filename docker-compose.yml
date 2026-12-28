@@ -1,0 +1,31 @@
+services:
+  api:
+    build: ./server
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./server/.env
+    environment:
+      PORT: 3000
+
+  chat:
+    build: ./server
+    command: ["node", "src/chat.ts"]
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./server/.env
+    environment:
+      API_URL: http://api:3000
+      CLIENT_ORIGIN: http://localhost:5173
+      CHAT_PORT: 4000
+    depends_on:
+      - api
+
+  client:
+    build: ./client
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+      - chat

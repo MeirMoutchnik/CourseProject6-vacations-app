@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vacations": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "E:\\My Documents\\meir\\Hi Tech - Dev Course\\Lessons\\6N14-vacations-project\\server\\src\\Index.ts"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

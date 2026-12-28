@@ -1,0 +1,65 @@
+[
+  {
+    "firstName": "Meir",
+    "lastName": "Admin",
+    "email": "admin@vacations.local",
+    "password": "Admin123!",
+    "role": "admin"
+  },
+  {
+    "firstName": "Dana",
+    "lastName": "Cohen",
+    "email": "dana@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Yossi",
+    "lastName": "Levi",
+    "email": "yossi@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Noa",
+    "lastName": "Mizrahi",
+    "email": "noa@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Avi",
+    "lastName": "Shapiro",
+    "email": "avi@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Maya",
+    "lastName": "Katz",
+    "email": "maya@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Ron",
+    "lastName": "Peretz",
+    "email": "ron.admin@vacations.local",
+    "password": "Admin123!",
+    "role": "admin"
+  },
+  {
+    "firstName": "Lior",
+    "lastName": "Ben-David",
+    "email": "lior@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  },
+  {
+    "firstName": "Eitan",
+    "lastName": "Azulay",
+    "email": "eitan@vacations.local",
+    "password": "User123!",
+    "role": "user"
+  }
+]

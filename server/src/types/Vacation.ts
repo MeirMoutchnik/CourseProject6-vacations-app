@@ -1,0 +1,11 @@
+export type Vacation = {
+    id: number;
+    destination: string;
+    description: string;
+    startDate: Date;
+    endDate: Date;
+    price: number;
+    image: string;
+    likes?: number;
+    likedByUser?: boolean;
+}
