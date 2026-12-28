@@ -85,6 +85,20 @@ body {
     border-color: #ffe08a;
 }
 
+.nav-user-name {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    max-width: 150px;
+    color: #f7f3ea;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .logout-button {
     position: absolute;
     right: 24px;

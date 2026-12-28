@@ -2,11 +2,25 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { isLoggedIn, logoutUser } from '../services/UserService';
 
+function getUserName() {
+    try {
+        const stored = localStorage.getItem('user');
+        if (!stored) {
+            return '';
+        }
+        const user = JSON.parse(stored) as { firstName?: string; lastName?: string };
+        return `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
+    } catch {
+        return '';
+    }
+}
+
 function getAuthState() {
     const loggedIn = isLoggedIn();
     return {
         isLoggedIn: loggedIn,
         isAdmin: loggedIn && localStorage.getItem('role') === 'admin',
+        userName: loggedIn ? getUserName() : '',
     };
 }
 
@@ -44,6 +58,9 @@ export const NavBar = () => {
 
     return (
         <nav className="site-nav">
+            {auth.isLoggedIn && auth.userName && (
+                <p className="nav-user-name">{auth.userName}</p>
+            )}
             <div className="nav-tabs">
                 <NavLink to="/vacations" className={tabClass} onClick={requireLogin}>Vacations</NavLink>
                 <NavLink to="/about" className={tabClass}>About</NavLink>
