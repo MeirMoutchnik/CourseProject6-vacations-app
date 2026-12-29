@@ -433,10 +433,18 @@ body {
     max-width: 320px;
 }
 
-.auth-form input {
+.auth-form input,
+.auth-form select {
     padding: 8px 12px;
     border: 1px solid #d9e2ec;
     border-radius: 8px;
+}
+
+.auth-role {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 700;
 }
 
 .auth-form button {
@@ -477,31 +485,49 @@ body {
 
 .likes-chart {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     width: min(100%, 960px);
     background: #ffffff;
     border-radius: 12px;
-    padding: 20px 16px 12px;
+    padding: 28px 18px 16px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     overflow-x: auto;
     text-align: left;
 }
 
-.likes-chart-y {
+.likes-chart-y-wrap {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-width: 36px;
-    height: 280px;
-    padding-bottom: 72px;
-    color: #52606d;
+    align-items: flex-end;
+    min-width: 42px;
+}
+
+.likes-chart-y-label,
+.likes-chart-y-spacer {
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #1f2933;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.likes-chart-y-spacer {
+    visibility: hidden;
+}
+
+.likes-chart-y {
+    position: relative;
+    width: 100%;
+    color: #3e4c59;
     font-size: 12px;
     text-align: right;
 }
 
-.likes-chart-y-label {
-    font-weight: 700;
-    color: #1f2933;
+.likes-chart-y span {
+    position: absolute;
+    right: 0;
+    transform: translateY(-50%);
+    line-height: 1;
 }
 
 .likes-chart-plot {
@@ -510,41 +536,65 @@ body {
 }
 
 .likes-chart-bars {
+    position: relative;
     display: flex;
     align-items: flex-end;
     gap: 10px;
-    height: 280px;
-    border-left: 2px solid #9fb3c8;
-    border-bottom: 2px solid #9fb3c8;
     padding: 0 8px;
+    border-left: 2px solid #12344d;
+}
+
+.likes-chart-gridline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #d9e2ec;
+    pointer-events: none;
+}
+
+.likes-chart-gridline.baseline {
+    border-top: 2px solid #12344d;
 }
 
 .likes-chart-column {
+    position: relative;
+    z-index: 1;
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
     height: 100%;
     min-width: 42px;
 }
 
 .likes-chart-value {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 12px;
-    margin-bottom: 4px;
+    font-weight: 700;
+    color: #12344d;
+    line-height: 1;
 }
 
 .likes-chart-pillar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 70%;
     max-width: 36px;
-    min-height: 2px;
-    background: #1f6feb;
+    background: linear-gradient(#3b82f6, #1d4f91);
     border-radius: 6px 6px 0 0;
 }
 
+.likes-chart-x {
+    display: flex;
+    gap: 10px;
+    padding: 8px 8px 0;
+}
+
 .likes-chart-x-label {
-    margin-top: 8px;
-    height: 64px;
+    flex: 1;
+    min-width: 42px;
+    height: 72px;
     font-size: 12px;
     text-align: center;
     writing-mode: vertical-rl;

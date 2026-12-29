@@ -33,13 +33,17 @@ export const Register = () => {
             setError('Password must be at least 4 characters');
             return;
         }
+        if (user.role !== 'user' && user.role !== 'admin') {
+            setError('Choose user or admin');
+            return;
+        }
         try {
             setError(null);
-            const newUser = await registerUser({ ...user, email, role: 'user' });
+            const newUser = await registerUser({ ...user, email, role: user.role });
             if (!newUser.id) {
                 throw new Error('Failed to register user');
             }
-            const response = await loginUser({ ...user, email, role: 'user' });
+            const response = await loginUser({ ...user, email, role: user.role });
             if (!response.token) {
                 throw new Error(response.error ?? 'Login failed');
             }
@@ -86,6 +90,17 @@ export const Register = () => {
                     minLength={4}
                     required
                 />
+                <label className="auth-role">
+                    Role
+                    <select
+                        value={user.role}
+                        onChange={(e) => setUser({ ...user, role: e.target.value })}
+                        required
+                    >
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
                 <button type="submit">Register</button>
             </form>
             {error && <p className="form-error">{error}</p>}

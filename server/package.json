@@ -9,7 +9,8 @@
     "start": "tsx src/app.ts",
     "reset": "node reset.js",
     "inspect": "npx -y @modelcontextprotocol/inspector@2.13.0 node src/Index.ts",
-    "chat": "node --watch src/chat.ts"
+    "chat": "node --watch src/chat.ts",
+    "api": "node --watch src/app.ts"
   },
   "keywords": [],
   "author": "",
